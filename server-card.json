@@ -11003,7 +11003,7 @@
             "$ref": "#/$defs/Page_Form144Notice_"
           },
           {
-            "$ref": "#/$defs/Page_SecFilingRecord_"
+            "$ref": "#/$defs/Page_BeneficialOwnershipRecord_"
           },
           {
             "$ref": "#/$defs/Page_InstitutionalHolderPosition_"
@@ -12960,7 +12960,7 @@
               "filing_url"
             ]
           },
-          "Page_SecFilingRecord_": {
+          "Page_BeneficialOwnershipRecord_": {
             "properties": {
               "schema_version": {
                 "type": "string",
@@ -12981,7 +12981,7 @@
               },
               "data": {
                 "items": {
-                  "$ref": "#/$defs/SecFilingRecord"
+                  "$ref": "#/$defs/BeneficialOwnershipRecord"
                 },
                 "type": "array"
               },
@@ -13018,7 +13018,7 @@
               "provenance"
             ]
           },
-          "SecFilingRecord": {
+          "BeneficialOwnershipRecord": {
             "properties": {
               "accession_number": {
                 "type": "string",
@@ -13118,6 +13118,36 @@
               "filing_url": {
                 "type": "string",
                 "description": "A link to the filing on the SEC's site."
+              },
+              "filer_cik": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "shares": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "percent_of_class": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "additionalProperties": false,
@@ -17547,7 +17577,7 @@
             ],
             "title": "View",
             "type": "string",
-            "description": "Use market_snapshot for every active listing at once, live_session for the current session of one listing, options for the chain and implied move, short_volume for daily short-sale volume, news for headlines, politician_trades for congressional disclosures, or reference_series and reference_prices for Japan, UK, Hong Kong and world reference bars."
+            "description": "Use market_snapshot for every active listing at once, live_session for the current session of one listing, options for the chain and implied move, short_volume for daily short-sale volume, news for headlines, politician_trades for congressional and executive disclosures, or reference_series and reference_prices for Japan, UK, Hong Kong and world reference bars."
           },
           "ticker": {
             "anyOf": [
@@ -17708,7 +17738,7 @@
             ],
             "default": null,
             "title": "Politician",
-            "description": "Member name to match. Applies to politician_trades."
+            "description": "Official\u2019s name to match. Applies to politician_trades."
           },
           "chamber": {
             "anyOf": [
@@ -17721,7 +17751,7 @@
             ],
             "default": null,
             "title": "Chamber",
-            "description": "house or senate. Applies to politician_trades."
+            "description": "House, Senate or Executive. Applies to politician_trades."
           },
           "market": {
             "anyOf": [

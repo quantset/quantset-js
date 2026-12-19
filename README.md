@@ -11,3 +11,16 @@ Put the global stock market inside Claude, Cursor, Codex and your own code. 90,0
 | --- | --- | --- |
 | **[`@quantset/mcp`](mcp/README.md)** | `npx -y @quantset/mcp` | Giving Claude Desktop, Claude Code, Cursor & Codex live market superpowers |
 | **[`quantset`](client/README.md)** | `npm install quantset` | Next.js dashboards, fintech backends, screeners & Node/Bun/Edge scripts |
+
+## Use one listing across a research session
+
+```ts
+import { Quantset } from "quantset";
+
+const qs = new Quantset({creditBudget: 20});
+const apple = await qs.stock("AAPL");
+console.log((await apple.quote()).one());
+console.table((await apple.prices({period: "1mo"})).data);
+```
+
+The [client guide](client/README.md) covers listing selection, shared budgets, date windows and agent tools.

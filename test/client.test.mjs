@@ -43,6 +43,23 @@ test("income and screener use the REST contract and retain HTTP errors", async (
   assert.equal(requests[1].searchParams.get("has_fundamentals"), "false");
 });
 
+test("ambiguous ticker errors retain candidate IDs and listing details", async (t) => {
+  const details = [
+    { instrument_id: "global:TEST.WA", name: "Test SA", exchange: "NEWCONNECT", asset_type: "stock", quote_currency: null, latest_price_date: null },
+    { instrument_id: "us:TEST", name: "Test Inc", exchange: "NYSE", asset_type: "stock", quote_currency: "USD", latest_price_date: "2026-11-13" },
+  ];
+  const candidates = details.map(d => d.instrument_id);
+  t.mock.method(globalThis, "fetch", () => Response.json({
+    code: "ambiguous_instrument", detail: "TEST identifies multiple listings.", candidates, candidate_details: details
+  }, { status: 422 }));
+  await assert.rejects(new Quantset("demo-test").priceHistory("TEST", { maxPages: 1 }), error => {
+    assert.ok(error instanceof QuantsetError);
+    assert.deepEqual(error.candidates, candidates);
+    assert.deepEqual(error.candidateDetails, details);
+    return true;
+  });
+});
+
 test("price requests read one page and a page budget retains the continuation", async (t) => {
   const fetch = t.mock.method(globalThis, "fetch", (url) => Response.json({
     data: [], snapshot_id: "s1", next_cursor: url.searchParams.get("limit") === "2" ? "older" : null

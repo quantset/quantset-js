@@ -2,7 +2,7 @@
 
 Resolve a stock, ETF, index or crypto listing once. Use its canonical ID for prices, financial statements, filings and holdings. The ESM package includes TypeScript declarations generated from the API contract and runs on Node 20+.
 
-[API reference](https://quantset.dev/docs/api) · [Quickstart](https://quantset.dev/docs/quickstart) · [Pricing](https://quantset.dev/pricing) · [Data quality](https://quantset.dev/docs/data-quality)
+[API reference](https://quantset.dev/docs/api) · [Datasets](https://quantset.dev/datasets) · [MCP server (25 tools)](https://quantset.dev/docs/mcp) · [Empirical data benchmark](https://quantset.dev/docs/data-benchmark) · [Quickstart](https://quantset.dev/docs/quickstart) · [Pricing](https://quantset.dev/pricing)
 
 ## First analysis
 

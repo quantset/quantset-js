@@ -51,7 +51,7 @@ export type * from "./models.js";
 export type { InstrumentSnapshot as Snapshot } from "./models.js";
 
 // Sent with every request so QuantSet can tell which client and version made it. Equal to the version in package.json.
-const AGENT = "quantset-js/0.2.0";
+const AGENT = "quantset-js/0.2.1";
 
 export interface CreditReceipt {
   credit_cost: number | null;

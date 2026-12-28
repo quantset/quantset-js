@@ -1,6 +1,6 @@
 # QuantSet MCP
 
-Put the global stock market inside Claude, Cursor and Codex.
+**Official Anthropic Claude Connector (`https://api.quantset.dev/mcp`)** and `@quantset/mcp` launcher for Claude, Claude Code, Cursor, Codex, and ChatGPT: 25 read-only tools for 67-country stock prices (including delisted US stocks & UCITS ISINs), point-in-time SEC EDGAR XBRL statements, Form 13F/Form 4 ownership, 4,899 Form N-PORT ETFs, and 40-factor screening.
 
 | | |
 | --- | --- |
@@ -12,7 +12,7 @@ Put the global stock market inside Claude, Cursor and Codex.
 | **175,000+** | fund holdings mapped to tickers |
 | **42** | currencies with dated FX rates |
 
-**Free to start: 250 credits, no card.** [Get a key](https://quantset.dev/signup)
+**Free to start: 100 credits, no card.** [Get a key](https://quantset.dev/signup) · [Install in VS Code in 1 click](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522quantset%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.quantset.dev%252Fmcp%2522%257D)
 
 ## Quickstart
 
@@ -27,7 +27,7 @@ claude mcp add --transport http quantset https://api.quantset.dev/mcp \
   --header "Authorization: Bearer mw_demo"
 ```
 
-Add the seven research skills (DCF, comps, memos, earnings, forensics, portfolio x-ray):
+Add the ten research skills (DCF, comps, memos, earnings, forensics, portfolio x-ray, tear sheets, filing research, stock screen):
 
 ```sh
 npx skills add quantset/skills
@@ -77,7 +77,7 @@ In `claude_desktop_config.json` or `.cursor/mcp.json`:
 }
 ```
 
-In **Claude.ai** or **ChatGPT** web connectors, add `https://api.quantset.dev/mcp` and connect with OAuth.
+In **Claude.ai** or **Claude Desktop**, open **Settings → Connectors**, search **QuantSet** in Anthropic's official Claude Connectors Directory, and click **Connect** (or add `https://api.quantset.dev/mcp` in ChatGPT web connectors with OAuth 2.1).
 
 ## Tools Included
 
@@ -103,8 +103,11 @@ In **Claude.ai** or **ChatGPT** web connectors, add `https://api.quantset.dev/mc
 ## Links
 
 - **Homepage & Pricing:** [https://quantset.dev](https://quantset.dev)
+- **MCP Server Reference (25 Tools):** [https://quantset.dev/docs/mcp](https://quantset.dev/docs/mcp)
+- **Datasets Catalog:** [https://quantset.dev/datasets](https://quantset.dev/datasets)
+- **Empirical Data Hygiene Benchmark (127.8M SEC Facts):** [https://quantset.dev/docs/data-benchmark](https://quantset.dev/docs/data-benchmark)
+- **Financial MCP Servers Comparison:** [https://quantset.dev/compare/financial-mcp-servers](https://quantset.dev/compare/financial-mcp-servers)
 - **AI Agents & MCP Guide:** [https://quantset.dev/docs/agents](https://quantset.dev/docs/agents)
 - **All Endpoints:** [https://quantset.dev/docs/api](https://quantset.dev/docs/api)
-- **How We Verify Data:** [https://quantset.dev/docs/data-quality](https://quantset.dev/docs/data-quality)
-- **7 Research Skills (`quantset/skills`):** [https://github.com/quantset/skills](https://github.com/quantset/skills)
+- **10 Research Skills (`quantset/skills`):** [https://github.com/quantset/skills](https://github.com/quantset/skills)
 - **Full LLM Contract (`llms.txt`):** [https://api.quantset.dev/llms.txt](https://api.quantset.dev/llms.txt)

@@ -2,10 +2,11 @@
 
 [![QuantSet MCP connector](https://glama.ai/mcp/connectors/dev.quantset/quantset/badges/score.svg)](https://glama.ai/mcp/connectors/dev.quantset/quantset)
 [![quantset/quantset-js MCP server](https://glama.ai/mcp/servers/quantset/quantset-js/badges/score.svg)](https://glama.ai/mcp/servers/quantset/quantset-js)
+[![Install MCP in VS Code](https://img.shields.io/badge/VS%20Code-Install%20MCP-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522quantset%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.quantset.dev%252Fmcp%2522%257D)
 
-Put the global stock market inside Claude, Cursor, Codex and your own code. 90,000+ symbols and 52,000+ stocks across 67 countries, 734 crypto pairs, 42 currencies, financials for 36,000+ companies, 127M+ SEC filing facts, 4,899 ETFs you can look through, analyst estimates and a 40-factor screener.
+**Official Anthropic Claude Connector (`https://api.quantset.dev/mcp`)** & TypeScript SDK for global equities across 67 countries (including [survivorship-bias-free delisted US stocks](https://quantset.dev/datasets/delisted-us-stocks) and [European UCITS ETF ISINs](https://quantset.dev/datasets/global-equities-isin)), [point-in-time SEC EDGAR XBRL financial statements (`as_of`)](https://quantset.dev/datasets/point-in-time-sec-xbrl), [Form 13F & Form 4 ownership](https://quantset.dev/datasets/sec-13f-form-4), [4,899 Form N-PORT ETF look-through holdings](https://quantset.dev/datasets/etf-holdings-nport), 42 FX currencies, and a 40-factor screener.
 
-**Free to start: 250 credits on signup, no card.** Sample tickers work with no key.
+**Free to start: 100 credits on signup, no card.** Sample tickers work with no key. [Empirical Data Benchmark (`127.8M` SEC facts)](https://quantset.dev/docs/data-benchmark) · [MCP Reference (25 tools)](https://quantset.dev/docs/mcp)
 
 | Package | Install | Best for |
 | --- | --- | --- |

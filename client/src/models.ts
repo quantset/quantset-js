@@ -426,6 +426,13 @@ export interface Earnings {
   actual_eps: number | null;
   estimated_eps: number | null;
   surprise_pct: number | null;
+  announcement_date: string | null;
+  acceptance_datetime: string | null;
+  market_session: "pre_market" | "regular" | "after_hours" | "non_trading_day" | null;
+  effective_trade_date: string | null;
+  accession_number: string | null;
+  filing_url: string | null;
+  timing_basis: "sec_8k_item_2_02" | "earnings_calendar" | null;
 }
 
 export interface CorporateAction extends Record<string, unknown> {
@@ -470,6 +477,7 @@ export interface EtfConstituent {
   market_value: number | null;
   isin: string | null;
   market_currency: string | null;
+  holdings_basis: "regulatory_nport" | "regulatory_sec_10q_10k" | "publisher_feed" | "top_holdings_supplement" | null;
 }
 
 export interface SecFact {
@@ -692,6 +700,7 @@ export interface EtfProfile {
   series_id: string;
   class_id: string | null;
   cik: string | null;
+  isin: string | null;
   official_fund_name: string;
   sponsor: string | null;
   exchange: string | null;
@@ -706,6 +715,8 @@ export interface EtfProfile {
   daily_target_multiple: number | null;
   multiple_basis: "derived" | "filed_unleveraged_index" | null;
   corroboration_status: "corroborated" | "disagreement" | "not_leveraged" | "insufficient_data";
+  net_assets: number | null;
+  financial_currency: string | null;
   net_assets_usd: number | null;
   net_assets_scope: "fund" | "series_all_classes" | null;
   share_class_assets_usd: number | null;
@@ -737,6 +748,7 @@ export interface EtfProfile {
   nport_accession: string | null;
   nport_report_date: string | null;
   nport_filed_at: string | null;
+  observed_on: string | null;
   quality_issues: Array<string>;
 }
 
@@ -944,6 +956,52 @@ export interface ShortVolumePoint {
   total_volume: number | null;
   short_volume_ratio_pct: number | null;
   markets: string | null;
+}
+
+export interface ShortInterestPoint {
+  instrument_id: string;
+  symbol: string;
+  settlement_date: string;
+  issuer_name: string | null;
+  market_class: string | null;
+  short_interest_shares: number | null;
+  previous_short_interest_shares: number | null;
+  change_shares: number | null;
+  change_pct: number | null;
+  avg_daily_volume: number | null;
+  days_to_cover: number | null;
+  filed_shares_outstanding: number | null;
+  shares_as_of_date: string | null;
+  short_pct_of_shares_outstanding: number | null;
+  stock_split_flag: string | null;
+  revision_flag: string | null;
+}
+
+export interface DelistedSecurity {
+  instrument_id: string | null;
+  symbol: string | null;
+  cik: string | null;
+  company_name: string;
+  exchange: string | null;
+  sic: string | null;
+  sic_description: string | null;
+  delisted_date: string | null;
+  latest_price_date: string | null;
+  has_financials: boolean | null;
+  reason: "merger_or_acquisition" | "bankruptcy_or_liquidation" | "exchange_compliance_delisting" | "exchange_delisting" | "deregistered" | "inactive_catalog";
+  reason_basis: "sec_filing_items" | "sec_terminal_form" | "catalog_price_cessation";
+  terminal_form: string | null;
+  terminal_filing_date: string | null;
+  terminal_accession: string | null;
+  terminal_filing_url: string | null;
+  deregistration_form: string | null;
+  deregistration_date: string | null;
+  deregistration_accession: string | null;
+  deregistration_filing_url: string | null;
+  corroborating_8k_items: Array<string>;
+  last_periodic_form: string | null;
+  last_periodic_filing_date: string | null;
+  former_names: Array<string>;
 }
 
 export interface SecFilingRecord {

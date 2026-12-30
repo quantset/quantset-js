@@ -20,6 +20,8 @@ import type {
   AgentContextPack,
   OptionsChainSnapshot,
   ShortVolumePoint,
+  ShortInterestPoint,
+  DelistedSecurity,
   AnalystRating,
   SecFilingRecord,
   Price,
@@ -51,7 +53,7 @@ export type * from "./models.js";
 export type { InstrumentSnapshot as Snapshot } from "./models.js";
 
 // Sent with every request so QuantSet can tell which client and version made it. Equal to the version in package.json.
-const AGENT = "quantset-js/0.2.1";
+const AGENT = "quantset-js/0.2.2";
 
 export interface CreditReceipt {
   credit_cost: number | null;
@@ -699,6 +701,15 @@ export class Quantset {
   }
   shortVolume(ticker: string, params: Query = {}) {
     return this.page<ShortVolumePoint>("short-volume", { ...params, ticker });
+  }
+  settled_short_interest(ticker: string, params: Query = {}) {
+    return this.page<ShortInterestPoint>("settled-short-interest", { ...params, ticker });
+  }
+  settledShortInterest(ticker: string, params: Query = {}) {
+    return this.settled_short_interest(ticker, params);
+  }
+  delistings(params: Query = {}) {
+    return this.page<DelistedSecurity>("delistings", params);
   }
   analystRatings(ticker: string, params: Query = {}) {
     return this.page<AnalystRating>("analyst-ratings", { ...params, ticker });

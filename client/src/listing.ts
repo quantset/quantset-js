@@ -237,6 +237,12 @@ export class Listing {
   shortVolume(options: Query = {}) {
     return this.#client.shortVolume(this.instrumentId, options);
   }
+  settledShortInterest(options: Query = {}) {
+    return this.#client.settledShortInterest(this.instrumentId, options);
+  }
+  delistings(options: Query = {}) {
+    return this.#client.delistings({ ...options, ticker: this.instrumentId });
+  }
   analystRatings(options: Query = {}) {
     return this.#client.analystRatings(this.instrumentId, options);
   }

@@ -1,7 +1,7 @@
 {
   "name": "@quantset/mcp",
   "mcpName": "dev.quantset/quantset",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Official Anthropic Claude Connector & MCP server for Claude, Cursor, VS Code, Copilot Studio and Codex. 25 typed read-only tools across 90,000+ symbols in 67 countries, point-in-time SEC EDGAR XBRL financials for 36,000+ companies, 127M+ SEC filing facts, Form 13F/Form 4, 4,899 Form N-PORT ETFs, analyst estimates and a 40-factor screener. One command to install: npx quantset init. 100 free credits on signup, no card.",
   "license": "MIT",
   "type": "module",

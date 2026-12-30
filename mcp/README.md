@@ -1,6 +1,6 @@
 # QuantSet MCP
 
-**Official Anthropic Claude Connector (`https://api.quantset.dev/mcp`)** and `@quantset/mcp` launcher for Claude, Claude Code, Cursor, Codex, and ChatGPT: 25 read-only tools for 67-country stock prices (including delisted US stocks & UCITS ISINs), point-in-time SEC EDGAR XBRL statements, Form 13F/Form 4 ownership, 4,899 Form N-PORT ETFs, and 40-factor screening.
+Listed in **Anthropic's Claude & Claude Code Connectors Directory (`https://api.quantset.dev/mcp`)** and `@quantset/mcp` launcher for Claude, Claude Code, Hermes Agent, Cursor, Codex, and ChatGPT: 25 read-only tools for 67-country stock prices (including delisted US M&A stocks & UCITS ISINs), point-in-time SEC EDGAR XBRL statements, Form 13F/Form 4 ownership, 4,899 Form N-PORT & physical gold/crypto trust ETFs (`SGOV`, `GLD`, `IBIT`), Form 8-K Item 2.02 earnings timestamps, consensus estimates, and 40-factor screening.
 
 | | |
 | --- | --- |
@@ -27,10 +27,12 @@ claude mcp add --transport http quantset https://api.quantset.dev/mcp \
   --header "Authorization: Bearer mw_demo"
 ```
 
-Add the ten research skills (DCF, comps, memos, earnings, forensics, portfolio x-ray, tear sheets, filing research, stock screen):
+Add the ten research skills (DCF, comps, memos, earnings, forensics, portfolio x-ray, tear sheets, filing research, stock screen) to Claude Code, Cursor, or Hermes Agent:
 
 ```sh
 npx skills add quantset/skills
+# Or in Hermes Agent (v0.9.0+):
+hermes skills install well-known:https://quantset.dev/.well-known/skills/quantset
 ```
 
 ## Ask the questions one lookup can't answer

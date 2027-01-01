@@ -1,6 +1,6 @@
 {
   "name": "quantset",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Institutional stock market data SDK & AI agent tools (listed in Anthropic's Claude & Claude Code Connectors Directory; one-command MCP setup via npx quantset init for Claude, Claude Code, Hermes Agent, Cursor, VS Code and Codex). 90,000+ symbols across 67 countries, survivorship-free US & delisted M&A prices (1962-present), point-in-time SEC EDGAR XBRL financials, 4,899 Form N-PORT & gold/crypto trust ETFs (SGOV, GLD, IBIT), Form 8-K earnings timestamps, consensus estimates and 40-factor screening. 100 free credits or x402 Base USDC.",
   "license": "MIT",
   "type": "module",

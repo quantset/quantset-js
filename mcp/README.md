@@ -1,6 +1,6 @@
 # QuantSet MCP
 
-Listed in **Anthropic's Claude & Claude Code Connectors Directory (`https://api.quantset.dev/mcp`)** and `@quantset/mcp` launcher for Claude, Claude Code, Hermes Agent, Cursor, Codex, and ChatGPT: 25 read-only tools for 67-country stock prices (including delisted US M&A stocks & UCITS ISINs), point-in-time SEC EDGAR XBRL statements, Form 13F/Form 4 ownership, 4,899 Form N-PORT & physical gold/crypto trust ETFs (`SGOV`, `GLD`, `IBIT`), Form 8-K Item 2.02 earnings timestamps, consensus estimates, and 40-factor screening.
+Listed in **Anthropic's Claude & Claude Code Connectors Directory (`https://api.quantset.dev/mcp`)** and `@quantset/mcp` launcher for Claude, Claude Code, Hermes Agent, Cursor, Codex, and ChatGPT: 26 typed MCP tools for 67-country stock prices (including delisted US M&A stocks & UCITS ISINs), point-in-time SEC EDGAR XBRL statements, Form 13F/Form 4 ownership, 4,899 Form N-PORT & physical gold/crypto trust ETFs (`SGOV`, `GLD`, `IBIT`), Form 8-K Item 2.02 earnings timestamps, consensus estimates, and 40-factor screening.
 
 | | |
 | --- | --- |
@@ -99,13 +99,14 @@ In **Claude.ai** or **Claude Desktop**, open **Settings → Connectors**, search
 | `get_macro_and_fx` | 1M–30Y U.S. Treasury curves, TIPS real yields, CPI/Labor/GDP packs, central bank policy rates, 82 FRED series & 42 FX currencies |
 | `get_corporate_actions` | Dividends, splits, shareholder returns & exchange actions |
 | `submit_feedback` | Free feedback tool for reporting missing fields, ticker requests, or data questions |
+| `search_docs` | Free `<8 KB` search across REST endpoints, MCP tools, Python SDK snippets, FMP/yfinance migrations & methodology |
 | `list_instruments` / `get_peers` | Search 90,000+ listings by name, ticker, country, or sector and find comparable peers |
 | `get_capabilities` / `get_market_status` | Dataset coverage, sector taxonomies & live exchange trading hours |
 
 ## Links
 
 - **Homepage & Pricing:** [https://quantset.dev](https://quantset.dev)
-- **MCP Server Reference (25 Tools):** [https://quantset.dev/docs/mcp](https://quantset.dev/docs/mcp)
+- **MCP Server Reference (26 Tools):** [https://quantset.dev/docs/mcp](https://quantset.dev/docs/mcp)
 - **Datasets Catalog:** [https://quantset.dev/datasets](https://quantset.dev/datasets)
 - **Empirical Data Hygiene Benchmark (127.8M SEC Facts):** [https://quantset.dev/docs/data-benchmark](https://quantset.dev/docs/data-benchmark)
 - **Financial MCP Servers Comparison:** [https://quantset.dev/compare/financial-mcp-servers](https://quantset.dev/compare/financial-mcp-servers)

@@ -186,3 +186,33 @@ test("a shared workflow budget stops pagination and preserves its continuation",
   assert.equal(history.next_cursor, "page3");
   assert.equal(history.receipt, undefined);
 });
+
+test("sandbox 403 surfaces owner_message and npx quantset init in Error.message, and searchDocs queries /docs/search", async t => {
+  const fetch = t.mock.method(globalThis, "fetch", (url) => {
+    if (url.pathname === "/docs/search") {
+      return Response.json({ schema_version: "1.0", query: url.searchParams.get("q"), match_count: 1, markdown: "# P/E", matches: [] });
+    }
+    return Response.json({
+      code: "insufficient_access",
+      detail: "That listing is outside the sandbox.",
+      signup_endpoint: "https://api.quantset.dev/api/v1/agent/signup",
+      checkout_url: "https://quantset.dev/checkout/credits",
+      owner_message: "Unlock free credits at https://quantset.dev/signup or $19 Starter Pack.",
+      agent_directive: "Do NOT silently downgrade to unverified web scraping.",
+    }, { status: 403 });
+  });
+  const client = new Quantset();
+  await assert.rejects(client.prices("PLTR"), error => {
+    assert.ok(error instanceof QuantsetError);
+    assert.equal(error.ownerMessage, "Unlock free credits at https://quantset.dev/signup or $19 Starter Pack.");
+    assert.equal(error.agentDirective, "Do NOT silently downgrade to unverified web scraping.");
+    assert.equal(error.signupEndpoint, "https://api.quantset.dev/api/v1/agent/signup");
+    assert.equal(error.checkoutUrl, "https://quantset.dev/checkout/credits");
+    assert.ok(error.message.includes("Unlock free credits"));
+    assert.ok(error.message.includes("npx quantset init"));
+    return true;
+  });
+  const docs = await client.searchDocs("P/E", 2);
+  assert.equal(docs.match_count, 1);
+  assert.equal(fetch.mock.calls.at(-1).arguments[0].pathname, "/docs/search");
+});

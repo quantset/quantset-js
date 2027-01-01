@@ -6,7 +6,7 @@
 
 Listed in **Anthropic's Claude & Claude Code Connectors Directory (`https://api.quantset.dev/mcp`)** & TypeScript SDK for global equities across 67 countries (including [survivorship-bias-free delisted US stocks](https://quantset.dev/datasets/delisted-us-stocks) and [European UCITS ETF ISINs](https://quantset.dev/datasets/global-equities-isin)), [point-in-time SEC EDGAR XBRL financial statements (`as_of`)](https://quantset.dev/datasets/point-in-time-sec-xbrl), [Form 13F & Form 4 ownership](https://quantset.dev/datasets/sec-13f-form-4), [4,899 Form N-PORT & physical gold/crypto trust ETF holdings (`SGOV`, `GLD`, `IBIT`)](https://quantset.dev/datasets/etf-holdings-nport), Form 8-K Item 2.02 earnings timestamps, consensus estimates, 42 FX currencies, and a 40-factor screener.
 
-**Free to start: 100 credits on signup (no card), or pay per request via `x402` Base USDC.** Sample tickers work with no key. [Empirical Data Benchmark (`127.8M` SEC facts)](https://quantset.dev/docs/data-benchmark) · [MCP Reference (25 tools)](https://quantset.dev/docs/mcp) · [Agent & Hermes Setup](https://quantset.dev/docs/agents)
+**Free to start: 100 credits on signup (no card), or pay per request via `x402` Base USDC.** Sample tickers work with no key. [Empirical Data Benchmark (`127.8M` SEC facts)](https://quantset.dev/docs/data-benchmark) · [MCP Reference (26 tools)](https://quantset.dev/docs/mcp) · [Agent & Hermes Setup](https://quantset.dev/docs/agents)
 
 | Package | Install | Best for |
 | --- | --- | --- |

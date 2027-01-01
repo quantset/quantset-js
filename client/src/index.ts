@@ -53,7 +53,7 @@ export type * from "./models.js";
 export type { InstrumentSnapshot as Snapshot } from "./models.js";
 
 // Sent with every request so QuantSet can tell which client and version made it. Equal to the version in package.json.
-const AGENT = "quantset-js/0.2.3";
+const AGENT = "quantset-js/0.2.4";
 
 export interface CreditReceipt {
   credit_cost: number | null;
@@ -217,9 +217,35 @@ export interface ErrorBody {
   field?: string;
   hint?: string;
   docs_url?: string;
+  signup_endpoint?: string;
+  checkout_url?: string;
+  subscription_checkout_url?: string;
+  owner_message?: string;
+  agent_directive?: string;
   candidates?: string[];
   candidate_details?: ListingCandidate[];
   snapshot_id?: string;
+}
+
+export interface DocSearchMatch {
+  id: string;
+  kind: "recipe" | "endpoint" | "fmp" | "guide";
+  title: string;
+  method: string | null;
+  path: string | null;
+  mcp_call: string | null;
+  python_call: string | null;
+  credit_price: string | null;
+  sandbox: "keyless" | "mw_demo" | "personal_key_required" | "n/a";
+  url: string;
+}
+
+export interface DocSearchResult {
+  schema_version: string;
+  query: string;
+  match_count: number;
+  markdown: string;
+  matches: DocSearchMatch[];
 }
 
 export class QuantsetError extends Error {
@@ -236,7 +262,11 @@ export class QuantsetError extends Error {
         ": " +
         error.detail +
         (error.candidates?.length ? " Choose an instrument_id: " + error.candidates.join(", ") : "") +
-        (retry === null ? "" : " (Retry-After: " + retry + ")"),
+        (retry === null ? "" : " (Retry-After: " + retry + ")") +
+        (error.owner_message ? " | " + error.owner_message : "") +
+        (response.status === 403 && error.code === "insufficient_access"
+          ? " (For standalone scripts, run `npx quantset init` or set QUANTSET_API_KEY.)"
+          : ""),
     );
     this.name = "QuantsetError";
     this.retryAfter = retry;
@@ -260,6 +290,18 @@ export class QuantsetError extends Error {
   }
   get hint() {
     return this.error.hint;
+  }
+  get ownerMessage() {
+    return this.error.owner_message;
+  }
+  get agentDirective() {
+    return this.error.agent_directive;
+  }
+  get signupEndpoint() {
+    return this.error.signup_endpoint;
+  }
+  get checkoutUrl() {
+    return this.error.checkout_url;
   }
   get affordablePage() {
     return this.error.affordable_page;
@@ -376,6 +418,30 @@ export class Quantset {
 
   rateCard() {
     return this.get<{ rate_card_version: string; rules: Record<string, RateRule> }>("billing/rate-card");
+  }
+
+  async searchDocs(q: string, limit = 3): Promise<DocSearchResult> {
+    const url = new URL(this.baseUrl.replace(/\/$/, "") + "/docs/search");
+    url.searchParams.set("q", q);
+    url.searchParams.set("limit", String(limit));
+    const response = await fetch(url, {
+      method: "GET",
+      headers: new Headers({ Accept: "application/json", "User-Agent": AGENT }),
+      redirect: "error",
+      signal: AbortSignal.timeout(30_000),
+    });
+    if (!response.ok) {
+      const text = await response.text();
+      let error: ErrorBody = { detail: text || response.statusText };
+      try {
+        const parsed = JSON.parse(text);
+        if (typeof parsed?.detail === "string") error = parsed;
+      } catch {
+        /* Fallback to plain text */
+      }
+      throw new QuantsetError(response, error);
+    }
+    return (await response.json()) as DocSearchResult;
   }
 
   private async request<T>(
@@ -756,6 +822,9 @@ export function listing(id: string) {
 }
 export function resolve(selector: string, options?: ResolveOptions) {
   return new Quantset().resolve(selector, options);
+}
+export function searchDocs(q: string, limit = 3) {
+  return new Quantset().searchDocs(q, limit);
 }
 
 export { createQuantsetTools, type QuantsetToolSpec } from "./tools.js";
